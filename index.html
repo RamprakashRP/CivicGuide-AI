@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicGuide AI — India Election Assistant 2026</title>
+    <meta name="description" content="An intelligent, non-partisan AI assistant that guides Indian citizens through the 2026 State Assembly Election process, timelines, voter registration, and polling logistics.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗳️</text></svg>">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- API Key Modal -->
+    <div id="apiKeyModal" class="modal-overlay active">
+        <div class="modal-card">
+            <div class="modal-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+                </svg>
+            </div>
+            <h2>Welcome to CivicGuide AI</h2>
+            <p class="modal-subtitle">Your non-partisan election assistant for the 2026 Indian State Assembly Elections</p>
+            <div class="api-input-group">
+                <label for="apiKeyInput">Enter your Google Gemini API Key</label>
+                <div class="input-wrapper">
+                    <input type="password" id="apiKeyInput" placeholder="AIza..." autocomplete="off" spellcheck="false">
+                    <button id="toggleKeyVisibility" class="toggle-vis-btn" aria-label="Toggle visibility">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                </div>
+                <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="get-key-link">Get a free API key from Google AI Studio →</a>
+            </div>
+            <button id="startAppBtn" class="btn-primary btn-lg">
+                <span>Launch CivicGuide AI</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+            <p class="modal-footnote">Your API key is stored locally in your browser and never sent to any third-party server.</p>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app" class="app-container hidden">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M9 11l3 3L22 4"/>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="brand-name">CivicGuide AI</h1>
+                        <span class="brand-tagline">Election Assistant 2026</span>
+                    </div>
+                </div>
+                <button id="closeSidebar" class="icon-btn sidebar-close-btn" aria-label="Close sidebar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <button id="newChatBtn" class="new-chat-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>New Conversation</span>
+            </button>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h3 class="nav-section-title">Quick Modules</h3>
+                    <button class="nav-item" data-query="What are the key dates and timelines for the 2026 Tamil Nadu Assembly Election?">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <span>Election Timelines</span>
+                    </button>
+                    <button class="nav-item" data-query="How do I register as a new voter? Walk me through the Form 6 process step by step.">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+                        <span>Voter Registration</span>
+                    </button>
+                    <button class="nav-item" data-query="How can I verify if my name is on the electoral roll? What are all the methods available?">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <span>Verify Your Vote</span>
+                    </button>
+                    <button class="nav-item" data-query="What should I expect on polling day? Walk me through the complete voting procedure from start to finish.">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <span>Polling Day Guide</span>
+                    </button>
+                    <button class="nav-item" data-query="I lost my Voter ID. What are the 12 alternative identity documents I can use to vote?">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                        <span>ID & Documents</span>
+                    </button>
+                    <button class="nav-item" data-query="What accessibility services are available for Persons with Disabilities and senior citizens at polling stations?">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                        <span>Accessibility</span>
+                    </button>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-badge">
+                    <span class="badge-dot"></span>
+                    <span>Powered by Gemini</span>
+                </div>
+                <button id="changeApiKey" class="nav-item" style="margin-top:8px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>Change API Key</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="topbar">
+                <button id="openSidebar" class="icon-btn" aria-label="Open sidebar">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <div class="topbar-center">
+                    <div class="status-indicator">
+                        <span class="status-dot"></span>
+                        <span class="status-text">CivicGuide AI • Non-Partisan Assistant</span>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <div class="election-countdown" id="electionCountdown">
+                        <span class="countdown-label">Counting Day</span>
+                        <span class="countdown-value" id="countdownValue">--</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Chat Messages -->
+            <div id="chatContainer" class="chat-container">
+                <!-- Welcome Screen -->
+                <div id="welcomeScreen" class="welcome-screen">
+                    <div class="welcome-hero">
+                        <div class="welcome-icon-wrapper">
+                            <div class="welcome-icon-ring"></div>
+                            <div class="welcome-icon">
+                                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                                    <path d="M9 11l3 3L22 4"/>
+                                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h2 class="welcome-title">Welcome to CivicGuide AI</h2>
+                        <p class="welcome-subtitle">Your intelligent, non-partisan guide to the <strong>2026 Indian State Assembly Elections</strong>. Ask me anything about voter registration, timelines, polling logistics, or your rights as a citizen.</p>
+                    </div>
+
+                    <div class="quick-actions-grid">
+                        <button class="quick-action-card" data-query="What are the complete timelines for the 2026 Tamil Nadu Assembly Election including all key dates?">
+                            <div class="qa-icon" style="--accent: #6366f1;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            </div>
+                            <h3>Election Timelines</h3>
+                            <p>Key dates, deadlines, and phases for the 2026 elections</p>
+                        </button>
+                        <button class="quick-action-card" data-query="I need to register as a new voter. Guide me through the complete process step by step, including Form 6.">
+                            <div class="qa-icon" style="--accent: #10b981;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                            </div>
+                            <h3>Register to Vote</h3>
+                            <p>New voter registration, NRI voting, and Form guidance</p>
+                        </button>
+                        <button class="quick-action-card" data-query="Walk me through what happens on polling day from start to finish. What should I carry and what are the rules?">
+                            <div class="qa-icon" style="--accent: #f59e0b;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            </div>
+                            <h3>Polling Day Guide</h3>
+                            <p>Step-by-step voting procedure, rules, and what to expect</p>
+                        </button>
+                        <button class="quick-action-card" data-query="I lost my Voter ID card. What are all the alternative identity documents accepted by the ECI? Can I still vote?">
+                            <div class="qa-icon" style="--accent: #ec4899;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                            </div>
+                            <h3>Lost ID? No Problem</h3>
+                            <p>12 alternative documents accepted and how to use them</p>
+                        </button>
+                        <button class="quick-action-card" data-query="Explain the 48-hour silence period and dry day rules for the 2026 elections. What's banned and when?">
+                            <div class="qa-icon" style="--accent: #8b5cf6;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+                            </div>
+                            <h3>Silence Period & Dry Days</h3>
+                            <p>Statutory prohibitions and campaign bans explained</p>
+                        </button>
+                        <button class="quick-action-card" data-query="Someone voted in my name already! What is a tendered vote and what should I do right now?">
+                            <div class="qa-icon" style="--accent: #ef4444;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            </div>
+                            <h3>Emergency & Disputes</h3>
+                            <p>Tendered votes, challenged votes, and grievance redressal</p>
+                        </button>
+                    </div>
+
+                    <div class="welcome-footer">
+                        <div class="trust-badges">
+                            <span class="trust-badge">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                Strictly Non-Partisan
+                            </span>
+                            <span class="trust-badge">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                                ECI Statute-Aligned
+                            </span>
+                            <span class="trust-badge">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                Privacy-First
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messages will be injected here -->
+                <div id="messagesArea" class="messages-area hidden"></div>
+
+                <!-- Scroll to bottom -->
+                <button id="scrollToBottom" class="scroll-to-bottom hidden" aria-label="Scroll to bottom">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="input-container">
+                    <div class="input-wrapper-chat">
+                        <textarea id="messageInput" placeholder="Ask about voter registration, timelines, polling logistics..." rows="1" maxlength="4000"></textarea>
+                        <button id="sendBtn" class="send-btn" disabled aria-label="Send message">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </button>
+                    </div>
+                    <p class="input-disclaimer">CivicGuide AI provides information based on ECI guidelines. Always verify critical details with official ECI sources or call <strong>1950</strong>.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
